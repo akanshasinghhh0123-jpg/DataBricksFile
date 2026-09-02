@@ -1,0 +1,11 @@
+customer_id,customer_name,city,state,membership
+101,Alice,New York,NY,Gold
+102,Bob,Chicago,IL,Silver
+103,Charlie,Dallas,TX,Gold
+104,David,Seattle,WA,Bronze
+105,Emma,Boston,MA,Silver
+106,Frank,Miami,FL,Gold
+107,Grace,Denver,CO,Bronze
+108,Henry,Austin,TX,Silver
+109,Ivy,San Francisco,CA,Gold
+110,Jack,Atlanta,GA,Bronze

@@ -1,0 +1,102 @@
+# #!/usr/bin/env python3
+# """Example PySpark application with classes, methods, and a main entry point."""
+
+# from pathlib import Path
+
+# from pyspark.sql import SparkSession
+# from pyspark.sql import functions as F
+# from pyspark.sql.types import StructType, StructField, StringType, IntegerType
+
+
+# class SalesDataProcessor:
+#     def __init__(self, spark: SparkSession):
+#         self.spark = spark
+
+#     def create_sample_data(self):
+#         schema = StructType(
+#             [
+#                 StructField("region", StringType(), True),
+#                 StructField("product", StringType(), True),
+#                 StructField("sales", IntegerType(), True),
+#             ]
+#         )
+#         data = [
+#             ("North", "Phone", 120),
+#             ("North", "Laptop", 300),
+#             ("South", "Phone", 80),
+#             ("South", "Tablet", 150),
+#             ("East", "Laptop", 220),
+#         ]
+#         return self.spark.createDataFrame(data, schema=schema)
+
+#     def transform_sales(self, df):
+#         return (
+#             df.withColumn("sales_after_tax", F.col("sales") * 1.1)
+#             .withColumn("sales_after_tax", F.round(F.col("sales_after_tax"), 2))
+#         )
+
+#     def aggregate_by_region(self, df):
+#         return (
+#             df.groupBy("region")
+#             .agg(F.sum("sales_after_tax").alias("total_sales"))
+#             .orderBy(F.desc("total_sales"))
+#         )
+
+#     def save_output(self, df, output_path: str):
+#         output_dir = Path(output_path)
+#         if output_dir.exists():
+#             for child in output_dir.iterdir():
+#                 if child.is_file():
+#                     child.unlink()
+#                 else:
+#                     for nested in sorted(child.rglob("*"), reverse=True):
+#                         if nested.is_file():
+#                             nested.unlink()
+#                         elif nested.is_dir():
+#                             nested.rmdir()
+#                     child.rmdir()
+#             output_dir.rmdir()
+
+#         df.write.mode("overwrite").parquet(output_path)
+
+
+# class SalesReporter:
+#     def __init__(self, spark: SparkSession):
+#         self.spark = spark
+
+#     def show_summary(self, df):
+#         print("\nSummary by region:")
+#         df.show(truncate=False)
+
+#     def print_top_region(self, df):
+#         top_row = df.first()
+#         if top_row:
+#             print(f"Top region: {top_row['region']} with total sales {top_row['total_sales']}")
+
+
+# def main():
+#     spark = (
+#         SparkSession.builder.master("local[1]")
+#         .appName("PySparkExample")
+#         .getOrCreate()
+#     )
+
+#     processor = SalesDataProcessor(spark)
+#     reporter = SalesReporter(spark)
+
+#     raw_df = processor.create_sample_data()
+#     transformed_df = processor.transform_sales(raw_df)
+#     summary_df = processor.aggregate_by_region(transformed_df)
+
+#     reporter.show_summary(summary_df)
+#     reporter.print_top_region(summary_df)
+
+#     output_path = "output/sales_summary"
+#     processor.save_output(summary_df, output_path)
+#     print(f"\nSaved output to {output_path}")
+
+#     spark.stop()
+
+
+# if __name__ == "__main__":
+#     main()

@@ -1,0 +1,67 @@
+[
+  {
+    "emp_id": 201,
+    "name": "Sophia",
+    "age": 26,
+    "department": "IT",
+    "salary": 72000,
+    "city": "New York",
+    "skills": ["Python", "SQL", "Spark"],
+    "address": {
+      "street": "12 Park Ave",
+      "zip": "10001"
+    }
+  },
+  {
+    "emp_id": 202,
+    "name": "Liam",
+    "age": 32,
+    "department": "Finance",
+    "salary": 81000,
+    "city": "Chicago",
+    "skills": ["Excel", "Power BI"],
+    "address": {
+      "street": "45 Lake St",
+      "zip": "60601"
+    }
+  },
+  {
+    "emp_id": 203,
+    "name": "Emma",
+    "age": 30,
+    "department": "HR",
+    "salary": 64000,
+    "city": "Boston",
+    "skills": ["Recruitment", "Communication"],
+    "address": {
+      "street": "78 Main St",
+      "zip": "02108"
+    }
+  },
+  {
+    "emp_id": 204,
+    "name": "Noah",
+    "age": 35,
+    "department": "Sales",
+    "salary": 85000,
+    "city": "Dallas",
+    "skills": ["Negotiation", "CRM"],
+    "address": {
+      "street": "99 Elm Rd",
+      "zip": "75201"
+    }
+  },
+  {
+    "emp_id": 205,
+    "name": "Olivia",
+    "age": 29,
+    "department": "Marketing",
+    "salary": 69000,
+    "city": "Seattle",
+    "skills": ["SEO", "Content Marketing", "Analytics"],
+    "address": {
+      "street": "120 Pine St",
+      "zip": "98101"
+    }
+  }
+]
